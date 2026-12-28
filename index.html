@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دارك | DARK</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#d4af37;--gold2:#f3cf65;--muted:#94a3b8;--border:rgba(212,175,55,.3)}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Cairo,sans-serif}
+body{background:radial-gradient(circle at 20% 0%,#1e2a4a,#070b14 50%,#03050a) fixed;color:#f8fafc;min-height:100vh}
+body::before{content:"✦ ✧ 🌙 ✦ ⭐ ✧ 🌙 ✦ ✧ ⭐ ✦";position:fixed;inset:0;font-size:22px;letter-spacing:60px;line-height:90px;opacity:.13;pointer-events:none;animation:s 18s linear infinite}
+@keyframes s{to{transform:translateY(-90px)}}
+header,main,.tabs,footer{position:relative;z-index:1}
+#login{position:fixed;inset:0;background:radial-gradient(circle,#131f3b,#050811 75%);display:flex;align-items:center;justify-content:center;z-index:99;padding:20px}
+.login-card,.card,.countdown,.tasbeeh-box{background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(15,23,42,.94));backdrop-filter:blur(14px);border:1px solid var(--border);border-radius:22px;padding:24px;box-shadow:0 18px 45px rgba(0,0,0,.55)}
+.login-card{max-width:430px;width:100%;text-align:center}
+.brand{font-size:2rem;font-weight:900;background:linear-gradient(90deg,#8a6d1f,#f3cf65,#fff2b0,#d4af37);-webkit-background-clip:text;background-clip:text;color:transparent}
+input,select,textarea{width:100%;padding:13px;border-radius:12px;border:1px solid var(--border);background:#070b14;color:#fff;margin:10px 0;text-align:center}
+.btn{display:block;width:100%;background:linear-gradient(135deg,#f3cf65,#d4af37,#9c7c1e);color:#070b14;border:0;padding:12px 18px;border-radius:999px;font-weight:900;cursor:pointer;text-decoration:none;text-align:center;box-shadow:0 8px 24px rgba(212,175,55,.35)}
+.btn:hover{transform:translateY(-3px)}
+header{background:rgba(10,15,29,.92);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:10;backdrop-filter:blur(10px)}
+.nav{max-width:1180px;margin:auto;padding:14px 20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center}
+.badge{border:1px solid var(--gold);color:var(--gold2);padding:4px 12px;border-radius:999px;font-size:.85rem;font-weight:800}
+.tabs{max-width:1180px;margin:18px auto 0;padding:0 20px;display:flex;gap:10px;overflow-x:auto}
+.tab{background:#0f172a;border:1px solid var(--border);color:var(--muted);padding:10px 18px;border-radius:999px;font-weight:800;cursor:pointer;white-space:nowrap}
+.tab.active{background:linear-gradient(135deg,#f3cf65,#b58f22);color:#070b14}
+main{max-width:1180px;margin:20px auto 40px;padding:0 20px}
+.section{display:none;animation:f .3s}.section.active{display:block}
+@keyframes f{from{opacity:0;transform:translateY(8px)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.card{transition:.3s}.card:hover{transform:translateY(-7px) scale(1.02);border-color:var(--gold2);box-shadow:0 22px 50px rgba(212,175,55,.28)}
+.card h3{color:var(--gold2);margin-bottom:8px}.card p{color:var(--muted);margin-bottom:14px}
+h2{color:var(--gold2);margin:14px 0}
+.countdown{text-align:center;margin-bottom:22px}
+.time-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:620px;margin:16px auto 0}
+.time{background:rgba(7,11,20,.8);border:1px solid var(--border);border-radius:16px;padding:14px}
+.num{font-size:2rem;font-weight:900;color:var(--gold);text-shadow:0 0 18px rgba(212,175,55,.7)}
+.hidden{display:none!important}
+.surah-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;max-height:340px;overflow:auto;margin:16px 0}
+.surah{background:#0f172a;border:1px solid var(--border);border-radius:12px;padding:11px;cursor:pointer}
+#surah-text{background:#0c1324;border:1px solid var(--border);border-radius:16px;padding:22px;line-height:2.3;font-size:1.3rem;text-align:center;max-height:440px;overflow:auto}
+audio{width:100%;margin:12px 0}
+.circle{width:190px;height:190px;margin:22px auto;border-radius:50%;border:4px solid var(--gold);background:radial-gradient(circle,rgba(212,175,55,.25),#070b14);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 0 45px rgba(212,175,55,.45)}
+footer{text-align:center;padding:24px;color:var(--muted);border-top:1px solid var(--border)}
+@media(max-width:600px){.time-grid{grid-template-columns:repeat(2,1fr)}}
+</style></head><body>
+
+<div id="login"><div class="login-card">
+<div class="brand">『𝕯𝐀𝐑𝐊』</div><p style="color:var(--muted)">منصة دارك | DARK الرسمية 🌙</p>
+<input id="username" placeholder="اكتب اسمك للدخول...">
+<button class="btn" onclick="login()">دخول إلى المنصة</button>
+<p style="color:var(--muted);font-size:.8rem;margin-top:12px">أسماء المشرفين المعينين تفعّل لوحة التحكم والمسابقات تلقائياً 👑</p>
+</div></div>
+
+<header><div class="nav">
+<div class="brand" style="font-size:1.4rem">🌙 دارك | DARK</div>
+<div><span id="user"></span> <span id="role" class="badge"></span>
+<button class="btn" style="display:inline-block;width:auto;padding:6px 14px" onclick="logout()">خروج</button></div>
+</div></header>
+
+<nav class="tabs">
+<button class="tab active" onclick="tab('home',this)">🏠 الرئيسية والقنوات</button>
+<button class="tab" onclick="tab('prayer',this)">🕌 مواقيت الصلاة</button>
+<button class="tab" onclick="tab('competitions',this)">🏆 المسابقات والنقاط</button>
+<button class="tab" onclick="tab('quran',this)">📖 المصحف الشريف</button>
+<button class="tab" onclick="tab('tasbeeh',this)">📿 المسبحة</button>
+<button class="tab" onclick="tab('vote',this)">🗳️ الانتخابات</button>
+<button class="tab" onclick="tab('daily',this)">🤲 دعاء وفزورة اليوم</button>
+<button class="tab hidden" id="admin-tab" onclick="tab('admin',this)">👑 لوحة المشرفين</button>
+</nav>
+
+<main>
+<div id="announce" class="card hidden" style="margin-bottom:18px"><b style="color:var(--gold2)">📢 إعلان الإدارة:</b> <span id="announce-text"></span></div>
+
+<section id="home" class="section active">
+<div class="countdown"><h2>⏳ العد التنازلي لرمضان</h2><div class="time-grid">
+<div class="time"><div class="num" id="d">00</div>يوم</div>
+<div class="time"><div class="num" id="h">00</div>ساعة</div>
+<div class="time"><div class="num" id="m">00</div>دقيقة</div>
+<div class="time"><div class="num" id="s">00</div>ثانية</div>
+</div></div>
+<h2>🌐 قنوات وجروبات 『𝕯𝐀𝐑𝐊』</h2><div class="grid" id="channels"></div>
+</section>
+
+<section id="prayer" class="section">
+<h2>🕌 مواقيت الصلاة - القاهرة</h2><p id="hijri" style="color:var(--muted)">جاري التحميل...</p>
+<div class="countdown" style="margin-top:16px"><h2>⏳ الصلاة الجاية: <span id="next-name">...</span></h2>
+<div class="num" id="next-count">--:--:--</div></div>
+<div class="grid" id="prayer-grid"></div>
+</section>
+
+<section id="competitions" class="section">
+<h2>🏆 المسابقات والنقاط</h2>
+<div id="admin-comp" class="card hidden" style="margin-bottom:18px">
+<h3>👑 إنشاء مسابقة جديدة (مشرفين بس)</h3>
+<input id="comp-title" placeholder="اسم المسابقة">
+<input id="comp-question" placeholder="سؤال المسابقة">
+<input id="comp-answer" placeholder="الإجابة الصح">
+<input id="comp-points" type="number" placeholder="النقاط بتاعتها كام؟ مثال: 50">
+<button class="btn" onclick="createComp()">نشر المسابقة 🚀</button>
+</div>
+<div class="grid" id="comp-grid"></div>
+<h2>🥇 لوحة الشرف - أعلى النقاط</h2>
+<div class="card" id="leaderboard"></div>
+</section>
+
+<section id="quran" class="section">
+<h2>📖 المصحف الشريف مع التلاوة</h2>
+<input id="search" placeholder="ابحث عن السورة..." oninput="renderSurahs()">
+<select id="reciter" onchange="playSurah()">
+<option value="https://server8.mp3quran.net/afs/">مشاري راشد العفاسي</option>
+<option value="https://server7.mp3quran.net/basit/">عبد الباسط عبد الصمد</option>
+<option value="https://server13.mp3quran.net/husr/">محمود خليل الحصري</option>
+<option value="https://server10.mp3quran.net/minsh/">محمد صديق المنشاوي</option>
+<option value="https://server12.mp3quran.net/maher/">ماهر المعيقلي</option></select>
+<div id="now" style="color:var(--gold2);font-weight:800">اختر سورة</div>
+<audio id="audio" controls></audio>
+<div class="surah-list" id="surah-list"></div>
+<div id="surah-text">اضغط على أي سورة لقراءتها والاستماع إليها</div>
+</section>
+
+<section id="tasbeeh" class="section"><div class="tasbeeh-box" style="max-width:500px;margin:auto;text-align:center">
+<h2>📿 المسبحة الإلكترونية</h2>
+<select id="dhikr"><option>سبحان الله</option><option>الحمد لله</option><option>لا إله إلا الله</option><option>الله أكبر</option><option>أستغفر الله</option></select>
+<div class="circle" onclick="tasbeeh()"><div class="num" id="count">0</div><small>اضغط للتسبيح</small></div>
+<p>الإجمالي: <b id="total" style="color:var(--gold2)">0</b></p><br>
+<button class="btn" onclick="resetTasbeeh()">تصفير العداد</button>
+</div></section>
+
+<section id="vote" class="section"><h2>🗳️ انتخابات دارك</h2>
+<div class="grid" id="vote-grid"></div><p id="vote-result" style="color:var(--gold2);font-weight:900;margin-top:14px"></p></section>
+
+<section id="daily" class="section">
+<div class="card" style="margin-bottom:16px"><h3>🤲 دعاء اليوم</h3><p id="dua"></p></div>
+<div class="card"><h3>🧩 فزورة اليوم</h3><p id="riddle"></p>
+<button class="btn" onclick="document.getElementById('answer').classList.toggle('hidden')">إظهار الإجابة</button>
+<p id="answer" class="hidden" style="color:var(--gold2);font-weight:900;margin-top:12px"></p></div>
+</section>
+
+<section id="admin" class="section"><h2>👑 لوحة تحكم الإدارة</h2>
+<div class="card"><h3>📢 الإعلان المثبت</h3>
+<textarea id="admin-text" rows="3" placeholder="اكتب الإعلان..."></textarea>
+<button class="btn" onclick="saveAnnounce()">نشر الإعلان</button><br>
+<button class="btn" onclick="clearAnnounce()">حذف الإعلان</button></div>
+<div class="card" style="margin-top:16px"><h3>🛡️ المشرفون المعينون</h3>
+<p>♛ 𝔼𝕪𝕒𝕕 ♛ • HAZEM HOSSAM • Youssef • ℋ𝒜ℳ𝒵𝒜 • Samasimo❤️ • Abdelerhman Sayed$ • Fatema Sheta</p></div>
+</section>
+</main>
+
+<footer>منصة <b>『𝕯𝐀𝐑𝐊』</b> © 2027<br>♛ 𝔼𝕪𝕒𝕕 ♛ • HAZEM HOSSAM • Youssef • ℋ𝒜ℳ𝒵𝒜 • Samasimo❤️ • Abdelerhman Sayed$ • Fatema Sheta</footer>
+
+<script>
+const ADMINS=['eyad','إياد','اياد','hazem hossam','hazem','youssef','hamza','samasimo','samasimo❤️','abdelerhman sayed','abdelerhman sayed$','fatema sheta'];
+const CHANNELS=[
+['『𝕯𝐀𝐑𝐊』 RAMADAN KAREEM 🌙','الجروب الرئيسي لمسابقات وفوازير ولمّة رمضان','https://chat.whatsapp.com/I74bPP0FDkeBuzZc9fxZQ8?s=cl&p=a&iam=2'],
+['『𝕯𝐀𝐑𝐊』 RAMADAN BACKUP 🛡️','الجروب الاحتياطي الرسمي','https://chat.whatsapp.com/E8bAaMtlQ1nB7vXtIxyd9H?s=cl&p=a&iam=2'],
+['『𝕯𝐀𝐑𝐊』 ELECTIONS 🗳️','قناة التصويتات والانتخابات الرسمية','https://whatsapp.com/channel/0029VbDKBkY7j6gF4c1ZH92N'],
+['『𝕯𝐀𝐑𝐊』 ISLAMIC 🕌','الأذكار والأدعية والمحتوى الإسلامي','https://whatsapp.com/channel/0029Vb9LmZ33QxRyxOgTae2k'],
+['『𝕯𝐀𝐑𝐊』 TIKTOK 🎬','أحدث الفيديوهات والتريندات','https://whatsapp.com/channel/0029Vb8824JEVccQ02D5HK2a'],
+['『𝕯𝐀𝐑𝐊』 STICKERS 🎨','أقوى حزم الملصقات المتجددة','https://whatsapp.com/channel/0029VbAGSt06GcGAhsjxrv2R']];
+function isAdminNow(){return ADMINS.includes((localStorage.getItem('dark_user')||'').toLowerCase())}
+function tab(id,btn){document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');btn.classList.add('active')}
+function login(){let n=document.getElementById('username').value.trim();if(!n)return alert('اكتب اسمك أولاً');localStorage.setItem('dark_user',n);session()}
+function logout(){localStorage.removeItem('dark_user');location.reload()}
+function session(){let u=localStorage.getItem('dark_user');if(!u)return;
+document.getElementById('login').classList.add('hidden');document.getElementById('user').textContent=u;
+document.getElementById('role').textContent=isAdminNow()?'👑 مشرف':'عضو';
+if(isAdminNow()){document.getElementById('admin-tab').classList.remove('hidden');document.getElementById('admin-comp').classList.remove('hidden')}
+let a=localStorage.getItem('dark_announce');if(a){document.getElementById('announce').classList.remove('hidden');document.getElementById('announce-text').textContent=a}
+renderComps()}
+function saveAnnounce(){localStorage.setItem('dark_announce',document.getElementById('admin-text').value);session();alert('تم نشر الإعلان ✅')}
+function clearAnnounce(){localStorage.removeItem('dark_announce');location.reload()}
+document.getElementById('channels').innerHTML=CHANNELS.map(c=>`<div class="card"><h3>${c[0]}</h3><p>${c[1]}</p><a class="btn" target="_blank" href="${c[2]}">دخول الآن</a></div>`).join('');
+setInterval(()=>{let diff=new Date('2027-02-18T00:00:00')-new Date();if(diff<0)diff=0;
+d.textContent=Math.floor(diff/86400000);h.textContent=Math.floor(diff/3600000)%24;m.textContent=Math.floor(diff/60000)%60;s.textContent=Math.floor(diff/1000)%60},1000);
+
+// مواقيت الصلاة
+let times={};const P={Fajr:'🌅 الفجر',Sunrise:'☀️ الشروق',Dhuhr:'🌤️ الظهر',Asr:'🌥️ العصر',Maghrib:'🌇 المغرب',Isha:'🌙 العشاء'};
+const fmt=t=>{let[a,b]=t.split(':').map(Number);return (a%12||12)+':'+String(b).padStart(2,'0')+' '+(a>=12?'م':'ص')};
+async function loadPrayer(){try{let d=await(await fetch('https://api.aladhan.com/v1/timingsByCity?city=Cairo&country=Egypt&method=5')).json();
+times=d.data.timings;let hj=d.data.date.hijri;hijri.textContent=`📅 ${hj.day} ${hj.month.ar} ${hj.year} هـ | ${d.data.date.readable}`;
+document.getElementById('prayer-grid').innerHTML=Object.keys(P).map(k=>`<div class="card" id="pr-${k}" style="text-align:center"><h3>${P[k]}</h3><p style="font-size:1.6rem;font-weight:900;color:var(--gold2)">${fmt(times[k])}</p></div>`).join('');
+nextPrayer();setInterval(nextPrayer,1000)}catch(e){hijri.textContent='اتأكد من النت'}}
+function nextPrayer(){let now=new Date(),next=null,name='';
+for(let k in P){let[a,b]=times[k].split(':').map(Number);let t=new Date();t.setHours(a,b,0,0);
+let el=document.getElementById('pr-'+k);if(el)el.style.borderColor='var(--border)';
+if(t>now&&!next){next=t;name=P[k];if(el)el.style.borderColor='var(--gold)'}}
+if(!next){let[a,b]=times.Fajr.split(':').map(Number);next=new Date();next.setDate(next.getDate()+1);next.setHours(a,b,0,0);name=P.Fajr}
+let diff=next-now;document.getElementById('next-name').textContent=name;
+document.getElementById('next-count').textContent=[diff/3600000,diff%3600000/60000,diff%60000/1000].map(x=>String(Math.floor(x)).padStart(2,'0')).join(':')}
+
+// المسابقات بالنقاط - مشرفين بس
+let comps=JSON.parse(localStorage.getItem('dark_comps')||'[]');
+let points=JSON.parse(localStorage.getItem('dark_points')||'{}');
+let solved=JSON.parse(localStorage.getItem('dark_solved')||'[]');
+function createComp(){if(!isAdminNow())return alert('المشرفين بس 👑');
+let title=document.getElementById('comp-title').value.trim(),q=document.getElementById('comp-question').value.trim(),
+a=document.getElementById('comp-answer').value.trim(),p=+document.getElementById('comp-points').value;
+if(!title||!q||!a||!p)return alert('املى كل الخانات وحدد النقاط');
+comps.unshift({id:Date.now(),title,q,a,p,by:localStorage.getItem('dark_user')});
+localStorage.setItem('dark_comps',JSON.stringify(comps));alert('تم نشر المسابقة بـ '+p+' نقطة 🏆');renderComps()}
+function answerComp(id){let user=localStorage.getItem('dark_user');if(!user)return alert('سجل دخولك الأول');
+if(solved.includes(id+'_'+user))return alert('حليتها قبل كده ✅');
+let comp=comps.find(x=>x.id==id),ans=document.getElementById('ans-'+id).value.trim();
+if(ans.toLowerCase()===comp.a.toLowerCase()){points[user]=(points[user]||0)+comp.p;solved.push(id+'_'+user);
+localStorage.setItem('dark_points',JSON.stringify(points));localStorage.setItem('dark_solved',JSON.stringify(solved));
+alert('صح يا بطل 🎉 خدت '+comp.p+' نقطة')}else alert('غلط، حاول تاني 💪');renderComps()}
+function deleteComp(id){if(!isAdminNow())return alert('المشرفين بس 👑');
+comps=comps.filter(x=>x.id!=id);localStorage.setItem('dark_comps',JSON.stringify(comps));renderComps()}
+function renderComps(){
+document.getElementById('comp-grid').innerHTML=comps.length?comps.map(c=>`
+<div class="card"><h3>🏆 ${c.title}</h3><p>${c.q}</p>
+<p style="color:var(--gold2);font-weight:900">⭐ ${c.p} نقطة | عملها: ${c.by}</p>
+<input id="ans-${c.id}" placeholder="اكتب إجابتك هنا">
+<button class="btn" onclick="answerComp(${c.id})">إرسال الإجابة ✅</button>
+${isAdminNow()?`<br><button class="btn" onclick="deleteComp(${c.id})">حذف المسابقة 🗑️</button>`:''}</div>`).join('')
+:'<div class="card"><p>لسه مفيش مسابقات، استنى المشرفين 🌙</p></div>';
+let top=Object.entries(points).sort((a,b)=>b[1]-a[1]);
+document.getElementById('leaderboard').innerHTML=top.length?
+top.map((x,i)=>`<p style="color:#fff;font-size:1.1rem">${['🥇','🥈','🥉'][i]||'⭐'} ${x[0]} — <b style="color:var(--gold2)">${x[1]} نقطة</b></p>`).join('')
+:'<p>لسه محدش جمع نقاط</p>'}
+
+// المصحف
+let surahs=[],current=1;
+async function loadQuran(){let d=await(await fetch('https://api.alquran.cloud/v1/surah')).json();surahs=d.data;renderSurahs()}
+function renderSurahs(){let q=document.getElementById('search').value;
+document.getElementById('surah-list').innerHTML=surahs.filter(x=>x.name.includes(q)||x.number==q).map(x=>`<div class="surah" onclick="openSurah(${x.number},'${x.name}')">${x.number}. ${x.name}</div>`).join('')}
+async function openSurah(n,name){current=n;document.getElementById('now').textContent='سورة '+name;playSurah();
+let d=await(await fetch('https://api.alquran.cloud/v1/surah/'+n)).json();
+document.getElementById('surah-text').textContent=d.data.ayahs.map(a=>a.text+' ﴿'+a.numberInSurah+'﴾').join(' ')}
+function playSurah(){document.getElementById('audio').src=document.getElementById('reciter').value+String(current).padStart(3,'0')+'.mp3'}
+
+// المسبحة
+let c=0,total=+localStorage.getItem('dark_total')||0;document.getElementById('total').textContent=total;
+function tasbeeh(){c++;total++;count.textContent=c;document.getElementById('total').textContent=total;localStorage.setItem('dark_total',total);if(navigator.vibrate)navigator.vibrate(30)}
+function resetTasbeeh(){c=0;count.textContent=0}
+
+// الانتخابات
+const CAND=['Abdelerhman Sayed$','HAZEM HOSSAM','Youssef','ℋ𝒜ℳ𝒵𝒜'];
+let votes=JSON.parse(localStorage.getItem('dark_votes')||'{}');
+function renderVotes(){document.getElementById('vote-grid').innerHTML=CAND.map(n=>`<div class="card"><h3>👑 ${n}</h3><p>الأصوات: ${votes[n]||0}</p><button class="btn" onclick="vote('${n}')">صوّت له ✅</button></div>`).join('')}
+function vote(n){if(localStorage.getItem('dark_voted'))return alert('صوتت قبل كده!');
+votes[n]=(votes[n]||0)+1;localStorage.setItem('dark_votes',JSON.stringify(votes));localStorage.setItem('dark_voted',n);
+document.getElementById('vote-result').textContent='تم التصويت لـ '+n+' 🎉';renderVotes()}
+
+// دعاء وفزورة
+const DUAS=['اللهم بلغنا رمضان لا فاقدين ولا مفقودين 🤲','اللهم اجعلنا من عتقائك من النار 🌙','ربنا آتنا في الدنيا حسنة وفي الآخرة حسنة 🤍'];
+const RID=[['بيت مفيهوش أبواب ولا شبابيك؟','بيت الشعر'],['أنا دايماً جاي بس عمري ما بوصل؟','بكرة'],['إيه اللي بيزيد ومبينقصش؟','العمر']];
+let day=new Date().getDate();dua.textContent=DUAS[day%3];riddle.textContent=RID[day%3][0];answer.textContent=RID[day%3][1];
+
+session();loadPrayer();loadQuran();renderVotes();renderComps();
+</script></body></html>
